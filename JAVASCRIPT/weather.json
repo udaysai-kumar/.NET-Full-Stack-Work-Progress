@@ -1,0 +1,692 @@
+[
+  {
+    "location": "Istanbul",
+    "current": {
+      "tempC": 30,
+      "condition": "Sunny",
+      "humidity": 49,
+      "windKph": 34
+    },
+    "forecast": [
+      {
+        "date": "2026-07-02",
+        "minC": 24,
+        "maxC": 35,
+        "condition": "Partly cloudy"
+      },
+      {
+        "date": "2026-07-03",
+        "minC": 25,
+        "maxC": 33,
+        "condition": "Clear"
+      }
+    ]
+  },
+  {
+    "location": "Tokyo",
+    "current": {
+      "tempC": 33,
+      "condition": "Partly cloudy",
+      "humidity": 89,
+      "windKph": 11
+    },
+    "forecast": [
+      {
+        "date": "2026-07-03",
+        "minC": 27,
+        "maxC": 37,
+        "condition": "Clear"
+      },
+      {
+        "date": "2026-07-04",
+        "minC": 27,
+        "maxC": 38,
+        "condition": "Overcast"
+      }
+    ]
+  },
+  {
+    "location": "London",
+    "current": {
+      "tempC": 34,
+      "condition": "Clear",
+      "humidity": 52,
+      "windKph": 15
+    },
+    "forecast": [
+      {
+        "date": "2026-07-04",
+        "minC": 29,
+        "maxC": 37,
+        "condition": "Overcast"
+      },
+      {
+        "date": "2026-07-05",
+        "minC": 29,
+        "maxC": 36,
+        "condition": "Light rain"
+      }
+    ]
+  },
+  {
+    "location": "New York",
+    "current": {
+      "tempC": 17,
+      "condition": "Overcast",
+      "humidity": 36,
+      "windKph": 19
+    },
+    "forecast": [
+      {
+        "date": "2026-07-05",
+        "minC": 11,
+        "maxC": 22,
+        "condition": "Light rain"
+      },
+      {
+        "date": "2026-07-06",
+        "minC": 10,
+        "maxC": 23,
+        "condition": "Heavy rain"
+      }
+    ]
+  },
+  {
+    "location": "Paris",
+    "current": {
+      "tempC": 37,
+      "condition": "Light rain",
+      "humidity": 66,
+      "windKph": 12
+    },
+    "forecast": [
+      {
+        "date": "2026-07-06",
+        "minC": 32,
+        "maxC": 43,
+        "condition": "Heavy rain"
+      },
+      {
+        "date": "2026-07-07",
+        "minC": 31,
+        "maxC": 41,
+        "condition": "Thunderstorms"
+      }
+    ]
+  },
+  {
+    "location": "Sydney",
+    "current": {
+      "tempC": 25,
+      "condition": "Heavy rain",
+      "humidity": 84,
+      "windKph": 14
+    },
+    "forecast": [
+      {
+        "date": "2026-07-02",
+        "minC": 22,
+        "maxC": 28,
+        "condition": "Thunderstorms"
+      },
+      {
+        "date": "2026-07-03",
+        "minC": 25,
+        "maxC": 32,
+        "condition": "Scattered showers"
+      }
+    ]
+  },
+  {
+    "location": "Cairo",
+    "current": {
+      "tempC": 31,
+      "condition": "Thunderstorms",
+      "humidity": 67,
+      "windKph": 26
+    },
+    "forecast": [
+      {
+        "date": "2026-07-03",
+        "minC": 27,
+        "maxC": 37,
+        "condition": "Scattered showers"
+      },
+      {
+        "date": "2026-07-04",
+        "minC": 28,
+        "maxC": 36,
+        "condition": "Breezy"
+      }
+    ]
+  },
+  {
+    "location": "Mumbai",
+    "current": {
+      "tempC": 25,
+      "condition": "Scattered showers",
+      "humidity": 34,
+      "windKph": 17
+    },
+    "forecast": [
+      {
+        "date": "2026-07-04",
+        "minC": 20,
+        "maxC": 28,
+        "condition": "Breezy"
+      },
+      {
+        "date": "2026-07-05",
+        "minC": 21,
+        "maxC": 27,
+        "condition": "Humid"
+      }
+    ]
+  },
+  {
+    "location": "Toronto",
+    "current": {
+      "tempC": 29,
+      "condition": "Breezy",
+      "humidity": 37,
+      "windKph": 16
+    },
+    "forecast": [
+      {
+        "date": "2026-07-05",
+        "minC": 27,
+        "maxC": 34,
+        "condition": "Humid"
+      },
+      {
+        "date": "2026-07-06",
+        "minC": 30,
+        "maxC": 34,
+        "condition": "Foggy"
+      }
+    ]
+  },
+  {
+    "location": "Berlin",
+    "current": {
+      "tempC": 12,
+      "condition": "Humid",
+      "humidity": 58,
+      "windKph": 23
+    },
+    "forecast": [
+      {
+        "date": "2026-07-06",
+        "minC": 9,
+        "maxC": 15,
+        "condition": "Foggy"
+      },
+      {
+        "date": "2026-07-07",
+        "minC": 10,
+        "maxC": 14,
+        "condition": "Windy"
+      }
+    ]
+  },
+  {
+    "location": "Seoul",
+    "current": {
+      "tempC": 20,
+      "condition": "Foggy",
+      "humidity": 33,
+      "windKph": 29
+    },
+    "forecast": [
+      {
+        "date": "2026-07-02",
+        "minC": 17,
+        "maxC": 26,
+        "condition": "Windy"
+      },
+      {
+        "date": "2026-07-03",
+        "minC": 20,
+        "maxC": 29,
+        "condition": "Dry and warm"
+      }
+    ]
+  },
+  {
+    "location": "Singapore",
+    "current": {
+      "tempC": 38,
+      "condition": "Windy",
+      "humidity": 71,
+      "windKph": 33
+    },
+    "forecast": [
+      {
+        "date": "2026-07-03",
+        "minC": 32,
+        "maxC": 44,
+        "condition": "Dry and warm"
+      },
+      {
+        "date": "2026-07-04",
+        "minC": 31,
+        "maxC": 45,
+        "condition": "Mild"
+      }
+    ]
+  },
+  {
+    "location": "Dubai",
+    "current": {
+      "tempC": 28,
+      "condition": "Dry and warm",
+      "humidity": 64,
+      "windKph": 32
+    },
+    "forecast": [
+      {
+        "date": "2026-07-04",
+        "minC": 25,
+        "maxC": 36,
+        "condition": "Mild"
+      },
+      {
+        "date": "2026-07-05",
+        "minC": 27,
+        "maxC": 39,
+        "condition": "Hazy"
+      }
+    ]
+  },
+  {
+    "location": "Rome",
+    "current": {
+      "tempC": 12,
+      "condition": "Mild",
+      "humidity": 35,
+      "windKph": 7
+    },
+    "forecast": [
+      {
+        "date": "2026-07-05",
+        "minC": 10,
+        "maxC": 19,
+        "condition": "Hazy"
+      },
+      {
+        "date": "2026-07-06",
+        "minC": 10,
+        "maxC": 21,
+        "condition": "Sunny"
+      }
+    ]
+  },
+  {
+    "location": "Madrid",
+    "current": {
+      "tempC": 34,
+      "condition": "Hazy",
+      "humidity": 81,
+      "windKph": 31
+    },
+    "forecast": [
+      {
+        "date": "2026-07-06",
+        "minC": 32,
+        "maxC": 42,
+        "condition": "Sunny"
+      },
+      {
+        "date": "2026-07-07",
+        "minC": 35,
+        "maxC": 44,
+        "condition": "Partly cloudy"
+      }
+    ]
+  },
+  {
+    "location": "Bangkok",
+    "current": {
+      "tempC": 36,
+      "condition": "Sunny",
+      "humidity": 83,
+      "windKph": 30
+    },
+    "forecast": [
+      {
+        "date": "2026-07-02",
+        "minC": 33,
+        "maxC": 44,
+        "condition": "Partly cloudy"
+      },
+      {
+        "date": "2026-07-03",
+        "minC": 32,
+        "maxC": 48,
+        "condition": "Clear"
+      }
+    ]
+  },
+  {
+    "location": "Sao Paulo",
+    "current": {
+      "tempC": 18,
+      "condition": "Partly cloudy",
+      "humidity": 82,
+      "windKph": 33
+    },
+    "forecast": [
+      {
+        "date": "2026-07-03",
+        "minC": 15,
+        "maxC": 21,
+        "condition": "Clear"
+      },
+      {
+        "date": "2026-07-04",
+        "minC": 14,
+        "maxC": 21,
+        "condition": "Overcast"
+      }
+    ]
+  },
+  {
+    "location": "Mexico City",
+    "current": {
+      "tempC": 22,
+      "condition": "Clear",
+      "humidity": 73,
+      "windKph": 7
+    },
+    "forecast": [
+      {
+        "date": "2026-07-04",
+        "minC": 20,
+        "maxC": 29,
+        "condition": "Overcast"
+      },
+      {
+        "date": "2026-07-05",
+        "minC": 22,
+        "maxC": 32,
+        "condition": "Light rain"
+      }
+    ]
+  },
+  {
+    "location": "Buenos Aires",
+    "current": {
+      "tempC": 23,
+      "condition": "Overcast",
+      "humidity": 84,
+      "windKph": 6
+    },
+    "forecast": [
+      {
+        "date": "2026-07-05",
+        "minC": 20,
+        "maxC": 28,
+        "condition": "Light rain"
+      },
+      {
+        "date": "2026-07-06",
+        "minC": 23,
+        "maxC": 32,
+        "condition": "Heavy rain"
+      }
+    ]
+  },
+  {
+    "location": "Cape Town",
+    "current": {
+      "tempC": 22,
+      "condition": "Light rain",
+      "humidity": 36,
+      "windKph": 13
+    },
+    "forecast": [
+      {
+        "date": "2026-07-06",
+        "minC": 19,
+        "maxC": 27,
+        "condition": "Heavy rain"
+      },
+      {
+        "date": "2026-07-07",
+        "minC": 20,
+        "maxC": 26,
+        "condition": "Thunderstorms"
+      }
+    ]
+  },
+  {
+    "location": "Nairobi",
+    "current": {
+      "tempC": 25,
+      "condition": "Heavy rain",
+      "humidity": 39,
+      "windKph": 21
+    },
+    "forecast": [
+      {
+        "date": "2026-07-02",
+        "minC": 21,
+        "maxC": 29,
+        "condition": "Thunderstorms"
+      },
+      {
+        "date": "2026-07-03",
+        "minC": 19,
+        "maxC": 29,
+        "condition": "Scattered showers"
+      }
+    ]
+  },
+  {
+    "location": "Moscow",
+    "current": {
+      "tempC": 32,
+      "condition": "Thunderstorms",
+      "humidity": 47,
+      "windKph": 5
+    },
+    "forecast": [
+      {
+        "date": "2026-07-03",
+        "minC": 30,
+        "maxC": 40,
+        "condition": "Scattered showers"
+      },
+      {
+        "date": "2026-07-04",
+        "minC": 31,
+        "maxC": 44,
+        "condition": "Breezy"
+      }
+    ]
+  },
+  {
+    "location": "Amsterdam",
+    "current": {
+      "tempC": 31,
+      "condition": "Scattered showers",
+      "humidity": 83,
+      "windKph": 25
+    },
+    "forecast": [
+      {
+        "date": "2026-07-04",
+        "minC": 25,
+        "maxC": 34,
+        "condition": "Breezy"
+      },
+      {
+        "date": "2026-07-05",
+        "minC": 25,
+        "maxC": 33,
+        "condition": "Humid"
+      }
+    ]
+  },
+  {
+    "location": "Stockholm",
+    "current": {
+      "tempC": 37,
+      "condition": "Breezy",
+      "humidity": 59,
+      "windKph": 20
+    },
+    "forecast": [
+      {
+        "date": "2026-07-05",
+        "minC": 34,
+        "maxC": 44,
+        "condition": "Humid"
+      },
+      {
+        "date": "2026-07-06",
+        "minC": 36,
+        "maxC": 46,
+        "condition": "Foggy"
+      }
+    ]
+  },
+  {
+    "location": "Vienna",
+    "current": {
+      "tempC": 22,
+      "condition": "Humid",
+      "humidity": 67,
+      "windKph": 5
+    },
+    "forecast": [
+      {
+        "date": "2026-07-06",
+        "minC": 19,
+        "maxC": 27,
+        "condition": "Foggy"
+      },
+      {
+        "date": "2026-07-07",
+        "minC": 19,
+        "maxC": 30,
+        "condition": "Windy"
+      }
+    ]
+  },
+  {
+    "location": "Zurich",
+    "current": {
+      "tempC": 23,
+      "condition": "Foggy",
+      "humidity": 76,
+      "windKph": 17
+    },
+    "forecast": [
+      {
+        "date": "2026-07-02",
+        "minC": 21,
+        "maxC": 31,
+        "condition": "Windy"
+      },
+      {
+        "date": "2026-07-03",
+        "minC": 20,
+        "maxC": 33,
+        "condition": "Dry and warm"
+      }
+    ]
+  },
+  {
+    "location": "Athens",
+    "current": {
+      "tempC": 14,
+      "condition": "Windy",
+      "humidity": 52,
+      "windKph": 9
+    },
+    "forecast": [
+      {
+        "date": "2026-07-03",
+        "minC": 12,
+        "maxC": 18,
+        "condition": "Dry and warm"
+      },
+      {
+        "date": "2026-07-04",
+        "minC": 12,
+        "maxC": 16,
+        "condition": "Mild"
+      }
+    ]
+  },
+  {
+    "location": "Lisbon",
+    "current": {
+      "tempC": 23,
+      "condition": "Dry and warm",
+      "humidity": 28,
+      "windKph": 19
+    },
+    "forecast": [
+      {
+        "date": "2026-07-04",
+        "minC": 20,
+        "maxC": 31,
+        "condition": "Mild"
+      },
+      {
+        "date": "2026-07-05",
+        "minC": 23,
+        "maxC": 34,
+        "condition": "Hazy"
+      }
+    ]
+  },
+  {
+    "location": "Jakarta",
+    "current": {
+      "tempC": 38,
+      "condition": "Mild",
+      "humidity": 71,
+      "windKph": 21
+    },
+    "forecast": [
+      {
+        "date": "2026-07-05",
+        "minC": 32,
+        "maxC": 42,
+        "condition": "Hazy"
+      },
+      {
+        "date": "2026-07-06",
+        "minC": 31,
+        "maxC": 43,
+        "condition": "Sunny"
+      }
+    ]
+  },
+  {
+    "location": "Manila",
+    "current": {
+      "tempC": 29,
+      "condition": "Hazy",
+      "humidity": 65,
+      "windKph": 14
+    },
+    "forecast": [
+      {
+        "date": "2026-07-06",
+        "minC": 25,
+        "maxC": 37,
+        "condition": "Sunny"
+      },
+      {
+        "date": "2026-07-07",
+        "minC": 25,
+        "maxC": 36,
+        "condition": "Partly cloudy"
+      }
+    ]
+  }
+]

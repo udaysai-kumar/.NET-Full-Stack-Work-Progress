@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Weather Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eef6ff 0%, #f8fbff 50%, #e6f0fa 100%);
+            color: #1e293b;
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #0f172a;
+        }
+
+        #weather-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+        }
+
+        .card h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .card p {
+            margin: 8px 0;
+            color: #334155;
+            line-height: 1.5;
+        }
+
+        .temp {
+            color: #0284c7;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .condition {
+            color: #0f766e;
+            font-weight: bold;
+        }
+
+        .forecast-box {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(148, 163, 184, 0.3);
+        }
+
+        .forecast-item {
+            font-size: 14px;
+            margin: 6px 0;
+            color: #475569;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Global Weather Dashboard</h1>
+
+    <div id="weather-grid"></div>
+
+    <script>
+        fetch("./weather.json")
+            .then(res => {
+                if (!res.ok) {
+                    throw new Error("HTTP error! Status: " + res.status);
+                }
+                return res.json();
+            })
+            .then(records => {
+                let output = "";
+
+                records.forEach(item => {
+                    const forecastHtml = item.forecast
+                        .map(day => `
+                            <p class="forecast-item">
+                                <strong>${day.date}</strong>: ${day.minC}°C – ${day.maxC}°C (${day.condition})
+                            </p>
+                        `)
+                        .join("");
+
+                    output += `
+                        <div class="card">
+                            <h2>${item.location}</h2>
+                            <p class="temp">Current: ${item.current.tempC}°C</p>
+                            <p class="condition">Condition: ${item.current.condition}</p>
+                            <p>Humidity: ${item.current.humidity}%</p>
+                            <p>Wind: ${item.current.windKph} km/h</p>
+                            <div class="forecast-box">
+                                ${forecastHtml}
+                            </div>
+                        </div>
+                    `;
+                });
+
+                document.getElementById("weather-grid").innerHTML = output;
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                document.getElementById("weather-grid").innerHTML =
+                    `<p>Failed to load weather data. Serve this folder via a local server (such as VS Code Live Server).</p>`;
+            });
+    </script>
+
+</body>
+</html>
