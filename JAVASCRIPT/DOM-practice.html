@@ -1,0 +1,56 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM</title>
+</head>
+<body>
+    <h1 id="welcome-msg"></h1>
+    <input type="text" id="username" placeholder="enter username">
+    <button onclick="showWelcome()">send</button>
+    <button onclick="colorChange()">color</button>
+
+    <script>
+        function showWelcome() {
+            const uname = document.getElementById("username");
+            const welcomeMsg = document.getElementById("welcome-msg");
+            welcomeMsg.textContent = "welcome " + (uname ? uname : "guest");
+        }
+        function colorChange(){
+            document.body.style.backgroundColor="red";
+
+        }
+    </script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Alert</title>
+    <style>
+        #top-alert {
+            display: none;
+            padding: 12px 16px;
+            background-color: #fef3c7;
+            color: #92400e;
+            border-bottom: 1px solid #f59e0b;
+        }
+    </style>
+</head>
+<body>
+    <div id="top-alert" role="alert">Alert: Button was clicked!</div>
+
+    <button onclick="showTopAlert()">Show Alert</button>
+
+    <script>
+        function showTopAlert() {
+            const alertBox = document.getElementById("top-alert");
+            alertBox.style.display = "block";
+        }
+    </script>
+</body>
+</html>
