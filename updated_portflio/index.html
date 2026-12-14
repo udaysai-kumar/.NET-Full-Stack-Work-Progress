@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S Uday Sai Kumar - Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar (Pure CSS Responsive Menu) -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand">Uday Sai Kumar <span>- 23481A12K4</span></a>
+
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Toggle Navigation" />
+      <label for="menu-toggle" class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section (Animated Background & Motion) -->
+  <section id="home" class="hero">
+    <!-- Optional: Uncomment this to use a local background video (add assets/hero-bg.mp4) -->
+    <!--
+    <video class="hero-video" autoplay muted loop playsinline>
+      <source src="assets/hero-bg.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-video-overlay"></div>
+    -->
+
+    <!-- Pure CSS Animated Background Shapes -->
+    <div class="hero-bg-shapes" aria-hidden="true">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+    </div>
+
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="badge animate-up delay-1">
+          <span class="status-dot"></span>
+          IT Student &bull; AI &amp; Web Developer
+        </span>
+        <h1 class="animate-up delay-2">
+          Hi, I'm <span class="highlight-animated">S Uday Sai Kumar</span>
+        </h1>
+        <p class="subtitle animate-up delay-3">
+          Aspiring IT student with a strong passion for Artificial Intelligence.
+          Eager to build innovative solutions and grow in the field of emerging technologies.
+        </p>
+        <div class="hero-buttons animate-up delay-4">
+          <a href="./assets/resume.pdf" target="_blank" rel="noopener" class="btn btn-primary">View My Resume</a>
+          <a href="#contact" class="btn btn-outline">Get In Touch</a>
+        </div>
+      </div>
+
+      <div class="hero-image-wrapper animate-up delay-3">
+        <div class="profile-orbit">
+          <div class="profile-ring"></div>
+          <div class="profile-frame">
+            <img src="assets/profile.jpg" alt="S Uday Sai Kumar Profile Photo" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Animated Scroll Down Cue -->
+    <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+      <span class="mouse"><span class="wheel"></span></span>
+    </a>
+  </section>
+
+  <!-- About & Education Section -->
+  <section id="about" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>About Me</h2>
+        <div class="underline"></div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>Who I Am</h3>
+          <p>
+            I’m a <strong>third-year IT student</strong> passionate about <strong>Artificial Intelligence</strong>,
+            full-stack development (<strong>MERN</strong>), and problem-solving using <strong>Python, Java, and SQL</strong>.
+            Currently seeking internships and collaborative projects to build real-world software while working toward
+            my goal of becoming a tech entrepreneur.
+          </p>
+        </div>
+
+        <div class="education-card">
+          <h3>Education</h3>
+          <div class="edu-item">
+            <span class="edu-year">2023 – 2027 (Pursuing)</span>
+            <h4>Bachelor of Technology in Information Technology</h4>
+            <p class="edu-college">Seshadri Rao Gudlavalleru Engineering College</p>
+            <p class="edu-desc">
+              First Class Honours track specializing in Software Engineering, Data Structures &amp; Algorithms,
+              and Web Technologies. Active member of SAINT and the SRGEC ACM Student Chapter.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section (2 Rows x 5 Logos) -->
+  <section id="skills" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>My Skills</h2>
+        <div class="underline"></div>
+      </div>
+
+      <div class="logo-grid">
+        <div class="logo-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python Logo" />
+          <span>Python</span>
+        </div>
+
+        <div class="logo-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java Logo" />
+          <span>Java</span>
+        </div>
+
+        <div class="logo-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" alt="C Logo" />
+          <span>C</span>
+        </div>
+
+        <div class="logo-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5 Logo" />
+          <span>HTML5</span>
+        </div>
+
+        <div class="logo-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3 Logo" />
+          <span>CSS3</span>
+        </div>
+
+        <div class="logo-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript Logo" />
+          <span>JavaScript</span>
+        </div>
+
+        <div class="logo-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React Logo" />
+          <span>React</span>
+        </div>
+
+        <div class="logo-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="Node.js Logo" />
+          <span>Node.js</span>
+        </div>
+
+        <div class="logo-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="MySQL Logo" />
+          <span>MySQL</span>
+        </div>
+
+        <div class="logo-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" alt="MongoDB Logo" />
+          <span>MongoDB</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications Section -->
+  <section id="certifications" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>My Certifications</h2>
+        <div class="underline"></div>
+      </div>
+
+      <div class="cert-grid">
+        <article class="cert-card">
+          <div class="cert-header">
+            <span class="cert-badge">Internship</span>
+            <span class="cert-year">2025</span>
+          </div>
+          <h3>Full Stack Development Internship</h3>
+          <p>Completed comprehensive web development internship.</p>
+        </article>
+
+        <article class="cert-card">
+          <div class="cert-header">
+            <span class="cert-badge">Simulation</span>
+            <span class="cert-year">2025</span>
+          </div>
+          <h3>Data Analytics</h3>
+          <p>Data Analytics Job Simulation certification.</p>
+        </article>
+
+        <article class="cert-card">
+          <div class="cert-header">
+            <span class="cert-badge">AWS</span>
+            <span class="cert-year">2025</span>
+          </div>
+          <h3>Solutions Architecture</h3>
+          <p>Solutions Architecture Job Simulation AWS.</p>
+        </article>
+
+        <article class="cert-card">
+          <div class="cert-header">
+            <span class="cert-badge">Python</span>
+            <span class="cert-year">2024</span>
+          </div>
+          <h3>Python Essentials 1</h3>
+          <p>Python Essentials certification covering basics to advanced topics.</p>
+        </article>
+
+        <article class="cert-card">
+          <div class="cert-header">
+            <span class="cert-badge">Python</span>
+            <span class="cert-year">2024</span>
+          </div>
+          <h3>Python Essentials 2</h3>
+          <p>Python Essentials certification covering basics to advanced topics.</p>
+        </article>
+
+        <article class="cert-card">
+          <div class="cert-header">
+            <span class="cert-badge">CS</span>
+            <span class="cert-year">2023</span>
+          </div>
+          <h3>Computer Science 101</h3>
+          <p>Introduction to Computer Science concepts and programming.</p>
+        </article>
+
+        <article class="cert-card">
+          <div class="cert-header">
+            <span class="cert-badge">AI</span>
+            <span class="cert-year">2024</span>
+          </div>
+          <h3>Generative AI</h3>
+          <p>Generative AI concepts and applications.</p>
+        </article>
+
+        <article class="cert-card">
+          <div class="cert-header">
+            <span class="cert-badge">IBM</span>
+            <span class="cert-year">2025</span>
+          </div>
+          <h3>Chatbot Development</h3>
+          <p>Build Your First Chatbot.</p>
+        </article>
+
+        <article class="cert-card">
+          <div class="cert-header">
+            <span class="cert-badge">Python</span>
+            <span class="cert-year">2025</span>
+          </div>
+          <h3>Python Zero To Hero</h3>
+          <p>Python beginner-level certification covering basics to advanced topics.</p>
+        </article>
+
+        <article class="cert-card">
+          <div class="cert-header">
+            <span class="cert-badge">HackerRank</span>
+            <span class="cert-year">2025</span>
+          </div>
+          <h3>SQL Basics</h3>
+          <p>HackerRank SQL Basics certification covering foundational topics in SQL.</p>
+        </article>
+
+        <article class="cert-card">
+          <div class="cert-header">
+            <span class="cert-badge">Hackathon</span>
+            <span class="cert-year">2025</span>
+          </div>
+          <h3>Iternity 2k25</h3>
+          <p>Participation Certificate in Iternity 2k25 Hackathon.</p>
+        </article>
+
+        <article class="cert-card">
+          <div class="cert-header">
+            <span class="cert-badge">SRGEC ACM</span>
+            <span class="cert-year">2025</span>
+          </div>
+          <h3>Code Quest 2k25</h3>
+          <p>Participation Certificate in SRGEC ACM Code Quest Competition.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects Section -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Featured Projects</h2>
+        <div class="underline"></div>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-banner banner-flight">
+            <span>FlightFinder</span>
+          </div>
+          <div class="project-body">
+            <h3>FlightFinder</h3>
+            <p>
+              A responsive Full Stack Project developed as a part of my internship in APSCHE SmartInternz.
+            </p>
+            <div class="tech-tags">
+              <span>React</span>
+              <span>Node.js</span>
+              <span>MongoDB</span>
+              <span>Responsive Design</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-banner banner-portfolio">
+            <span>Portfolio Website</span>
+          </div>
+          <div class="project-body">
+            <h3>My Portfolio Website</h3>
+            <p>
+              A responsive portfolio website showcasing my skills, certifications, and projects with modern design.
+            </p>
+            <div class="tech-tags">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript</span>
+              <span>Responsive Design</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Get In Touch</h2>
+        <div class="underline"></div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Let's work together!</h3>
+          <p>I'm always interested in new opportunities and exciting projects.</p>
+
+          <ul class="contact-list">
+            <li>
+              <strong>Email:</strong>
+              <a href="mailto:udaysaikumar68@gmail.com">udaysaikumar68@gmail.com</a>
+            </li>
+            <li>
+              <strong>Phone:</strong>
+              <a href="tel:+919347084652">+91 9347084652</a>
+            </li>
+            <li>
+              <strong>Location:</strong>
+              <span>Vijayawada, AP</span>
+            </li>
+            <li>
+              <strong>GitHub:</strong>
+              <a href="https://github.com/udaysai-kumar" target="_blank" rel="noopener">github.com/udaysai-kumar</a>
+            </li>
+            <li>
+              <strong>LinkedIn:</strong>
+              <a href="https://www.linkedin.com/in/udaysai-kumar" target="_blank" rel="noopener">linkedin.com/in/udaysai-kumar</a>
+            </li>
+          </ul>
+        </div>
+
+        <form class="contact-form" action="mailto:udaysaikumar68@gmail.com" method="post" enctype="text/plain">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="Name" placeholder="Enter your name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" name="Email" placeholder="Enter your email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="Message" rows="4" placeholder="Write your message here..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 S Uday Sai Kumar. All rights reserved.</p>
+      <a href="#home" class="back-to-top">Back to Top &uarr;</a>
+    </div>
+  </footer>
+
+</body>
+</html>
