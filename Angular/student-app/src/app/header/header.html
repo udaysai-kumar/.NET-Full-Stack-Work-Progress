@@ -1,11 +1,11 @@
 <header class="navbar">
-  <div class="logo">Student App</div>
+  <h2>Student Management</h2>
   <nav>
-    <ul class="nav-links">
-      <li><a href="#">Home</a></li>
-      <li><a href="#">Courses</a></li>
-      <li><a href="#">About</a></li>
-      <li><a href="#">Contact</a></li>
-    </ul>
+    <a routerLink="/home">Home</a>
+    <a routerLink="/about">About</a>
+    <a routerLink="/students">All Students</a>
+    <a routerLink="/students" [queryParams]="{ department: 'CSE' }">CSE</a>
+    <a routerLink="/students" [queryParams]="{ department: 'ECE' }">ECE</a>
+    <a routerLink="/students" [queryParams]="{ department: 'IT' }">IT</a>
   </nav>
 </header>

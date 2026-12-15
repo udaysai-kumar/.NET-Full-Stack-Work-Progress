@@ -1,0 +1,7 @@
+<h2>{{ selectedDept ? selectedDept + ' Students' : 'All Students' }}</h2>
+
+<div class="grid">
+  @for (s of filteredStudents; track s.id) {
+    <app-student-card [student]="s"></app-student-card>
+  }
+</div>
