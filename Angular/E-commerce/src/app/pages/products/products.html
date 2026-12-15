@@ -1,0 +1,52 @@
+<div class="page-wrapper">
+  @if (paramsId !== null) {
+    <!-- Single Product Detail View (/products/:id) -->
+    @if (productDetails) {
+      <a class="back-link" routerLink="/products">← Back to All Products</a>
+
+      <div class="detail-card">
+        <div class="detail-image">
+          <img [src]="productDetails.imagesrc" [alt]="productDetails.name" />
+        </div>
+
+        <div class="detail-info">
+          <span class="brand-badge">{{ productDetails.brand }}</span>
+          <h1 class="detail-title">{{ productDetails.name }}</h1>
+          <p class="ratings">{{ productDetails.ratings }}</p>
+          <p class="detail-price">₹{{ productDetails.price }}</p>
+          <p class="detail-description">{{ productDetails.description }}</p>
+        </div>
+      </div>
+    } @else {
+      <div class="empty-state">
+        <p>Product not found.</p>
+        <a class="btn" routerLink="/products">Back to All Products</a>
+      </div>
+    }
+  } @else {
+    <!-- All Products Grid View (/products) -->
+    <h1 class="page-title">All Products</h1>
+
+    <div class="products-grid">
+      @for (item of products; track item.id) {
+        <div class="card">
+          <div class="card-header">
+            <img [src]="item.imagesrc" [alt]="item.name" />
+          </div>
+
+          <div class="card-body">
+            <span class="brand-badge">{{ item.brand }}</span>
+            <h2 class="product-title">{{ item.name }}</h2>
+            <p class="ratings">{{ item.ratings }}</p>
+            <p class="price">₹{{ item.price }}</p>
+            <p class="description">{{ item.description }}</p>
+          </div>
+
+          <div class="card-footer">
+            <a class="btn" [routerLink]="['/products', item.id]">View Details</a>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>
