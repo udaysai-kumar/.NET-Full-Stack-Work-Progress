@@ -1,0 +1,53 @@
+<!-- Filters -->
+<div class="row g-3 align-items-end mb-4">
+  <div class="col-md-4">
+    <label for="langFilter" class="form-label fw-semibold">Filter by Language</label>
+    <select id="langFilter" class="form-select" [(ngModel)]="selectedLanguage">
+      <option value="All">All Languages</option>
+      <option *ngFor="let lang of languages" [value]="lang">{{ lang }}</option>
+    </select>
+  </div>
+
+  <div class="col-md-4">
+    <label for="statusFilter" class="form-label fw-semibold">Filter by Status</label>
+    <select id="statusFilter" class="form-select" [(ngModel)]="selectedStatus">
+      <option value="All">All Statuses</option>
+      <option value="Now Showing">Now Showing</option>
+      <option value="Coming Soon">Coming Soon</option>
+      <option value="Housefull">Housefull</option>
+    </select>
+  </div>
+</div>
+
+<!-- Booking Confirmation Alert -->
+<div *ngIf="bookingMessage" class="alert alert-success alert-dismissible fade show" role="alert">
+  {{ bookingMessage }}
+  <button type="button" class="btn-close" (click)="bookingMessage = ''"></button>
+</div>
+
+<!-- Empty State -->
+<div *ngIf="filteredMovies.length === 0" class="alert alert-warning text-center">
+  No Movies Found
+</div>
+
+<!-- Movie Grid -->
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+  <div class="col" *ngFor="let movie of filteredMovies">
+    <app-movie-card
+      [movie]="movie"
+      (book)="bookTicket($event)"
+      (select)="showDebug($event)"
+    ></app-movie-card>
+  </div>
+</div>
+
+<!-- JSON Pipe Debug Panel -->
+<div *ngIf="selectedMovie" class="card mt-4 border-dark">
+  <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+    <span>Selected Movie (JSON Debug)</span>
+    <button class="btn btn-sm btn-outline-light" (click)="selectedMovie = null">Close</button>
+  </div>
+  <div class="card-body">
+    <pre class="mb-0 bg-light p-3 rounded">{{ selectedMovie | json }}</pre>
+  </div>
+</div>

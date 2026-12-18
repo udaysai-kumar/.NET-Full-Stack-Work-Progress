@@ -1,0 +1,126 @@
+<div
+  class="card h-100 shadow-sm"
+  appMovieHighlight
+  [appTrendingMovie]="movie.rating"
+>
+  <img [src]="movie.poster" [alt]="movie.name" class="card-img-top" style="height: 180px; object-fit: cover;" />
+
+  <div class="card-body d-flex flex-column">
+    <div class="d-flex justify-content-between align-items-start mb-2">
+      <h5 class="card-title mb-0">{{ movie.name | uppercase }}</h5>
+      <span
+        class="badge"
+        [ngClass]="{
+          'bg-success': movie.status === 'Now Showing',
+          'bg-warning text-dark': movie.status === 'Coming Soon',
+          'bg-danger': movie.status === 'Housefull'
+        }"
+      >
+        {{ movie.status }}
+      </span>
+    </div>
+
+    <p class="small text-muted mb-2">
+      {{ movie.language | lowercase }} | {{ movie.genre | titlecase }} | {{ movie.duration | duration }}
+    </p>
+
+    <p class="card-text small flex-grow-1">
+      {{ movie.description | slice:0:100 }}...
+    </p>
+
+    <div class="d-flex justify-content-between small mb-2">
+      <span><strong>Release:</strong> {{ movie.releaseDate | date:'dd-MM-yyyy' }}</span>
+      <span>
+        <strong>Rating:</strong>
+        <span class="fw-bold" [ngStyle]="{ color: getRatingColor(movie.rating) }">
+          {{ movie.rating | number:'1.1-1' }}/10
+        </span>
+      </span>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <span
+        class="fw-bold fs-6"
+        [ngStyle]="{ color: movie.discount > 0 ? '#198754' : '#212529' }"
+      >
+        {{ movie.ticketPrice | currency:'INR' }}
+      </span>
+      <span *ngIf="movie.discount > 0" class="badge bg-info text-dark">
+        {{ movie.discount | percent }} OFF
+      </span>
+    </div>
+
+    <!-- Seat Availability Progress Bar -->
+    <div class="mb-2">
+      <div class="d-flex justify-content-between small">
+        <span>Seats: {{ movie.availableSeats }} / {{ movie.totalSeats }}</span>
+        <span>{{ seatPercent | number:'1.0-0' }}%</span>
+      </div>
+      <div class="progress" style="height: 8px;">
+        <div
+          class="progress-bar"
+          role="progressbar"
+          [style.width.%]="seatPercent"
+          [ngClass]="{
+            'bg-success': seatPercent > 50,
+            'bg-warning': seatPercent > 15 && seatPercent <= 50,
+            'bg-danger': seatPercent <= 15
+          }"
+        ></div>
+      </div>
+    </div>
+
+    <!-- Show Timings -->
+    <div class="mb-2">
+      <small class="text-muted d-block mb-1">Show Timings:</small>
+      <span
+        *ngFor="let time of movie.showTimings"
+        class="badge bg-light text-dark border me-1 mb-1"
+      >
+        {{ time }}
+      </span>
+    </div>
+
+    <!-- Status Message via ngSwitch -->
+    <div [ngSwitch]="movie.status" class="alert py-1 px-2 small mb-2 text-center" [ngClass]="{
+      'alert-success': movie.status === 'Now Showing',
+      'alert-warning': movie.status === 'Coming Soon',
+      'alert-danger': movie.status === 'Housefull'
+    }">
+      <span *ngSwitchCase="'Now Showing'">Book Your Tickets</span>
+      <span *ngSwitchCase="'Coming Soon'">Releasing Soon</span>
+      <span *ngSwitchCase="'Housefull'">Tickets Unavailable</span>
+    </div>
+
+    <!-- Action Buttons via *ngIf -->
+    <div class="d-flex gap-2 mt-auto">
+      <button
+        *ngIf="movie.status === 'Now Showing' && movie.availableSeats > 0"
+        class="btn btn-primary btn-sm flex-grow-1"
+        (click)="onBook()"
+      >
+        Book Now
+      </button>
+
+      <button
+        *ngIf="movie.availableSeats === 0"
+        class="btn btn-danger btn-sm flex-grow-1"
+        disabled
+      >
+        Sold Out
+      </button>
+
+      <button
+        *ngIf="movie.status === 'Coming Soon'"
+        class="btn btn-secondary btn-sm flex-grow-1"
+        disabled
+      >
+        Advance Booking Not Started
+      </button>
+
+      <button class="btn btn-outline-dark btn-sm" (click)="onSelect()">
+        Debug
+      </button>
+    </div>
+  </div>
+</div>
