@@ -1,0 +1,17 @@
+<!-- movies.html -->
+<p>movies works!</p>
+
+<div class="row row-cols-2 m-5 g-3">
+  @for (movie of moviesData; track movie.id) {
+    <div class="col">
+      <div class="card" [movieTrending]="movie.ratings">
+        <div class="card-header">
+          <h5 class="mb-0">Name: {{ movie.name }}</h5>
+        </div>
+        <div class="card-body">
+          <p class="mb-0">Ratings: {{ movie.ratings }}</p>
+        </div>
+      </div>
+    </div>
+  }
+</div>

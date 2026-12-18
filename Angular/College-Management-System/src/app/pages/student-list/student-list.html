@@ -1,0 +1,39 @@
+<h1 class="text-center fw-bold fst-italic my-4">Students List</h1>
+
+<div class="container p-5">
+  <table class="table table-bordered align-middle">
+    <thead>
+      <tr>
+        <th class="bg-primary text-light border-danger text-center">S.No</th>
+        <th class="bg-primary text-light border-danger text-center">Name</th>
+        <th class="bg-primary text-light border-danger text-center">Email</th>
+        <th class="bg-primary text-light border-danger text-center">RollNo</th>
+        <th class="bg-primary text-light border-danger text-center">PhoneNo</th>
+        <th class="bg-primary text-light border-danger text-center">Result</th>
+        <th class="bg-primary text-light border-danger text-center">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (student of $any(this).students; track student.id) {
+        @let rowBg = $any(student).result === 'Pass'
+          ? 'bg-success-subtle'
+          : $any(student).result === 'Fail'
+            ? 'bg-danger-subtle'
+            : 'bg-secondary-subtle';
+
+        <tr appHighLights>
+          <td class="{{ rowBg }} border-black text-center">{{ student.id }}</td>
+          <td class="{{ rowBg }} border-black text-center">{{ student.name }}</td>
+          <td class="{{ rowBg }} border-black text-center">{{ student.email | hideMail }}</td>
+          <td class="{{ rowBg }} border-black text-center">{{ $any(student).rollNo }}</td>
+          <td class="{{ rowBg }} border-black text-center">{{ student.phone | hideno }}</td>
+          <td class="{{ rowBg }} border-black text-center">{{ $any(student).result }}</td>
+          <td class="{{ rowBg }} border-black text-center">
+            <button type="button" class="btn btn-warning btn-sm" >Edit</button>
+            <button type="button" class="btn btn-danger btn-sm mx-2" >Delete</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

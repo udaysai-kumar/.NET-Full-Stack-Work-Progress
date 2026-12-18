@@ -1,0 +1,42 @@
+.unauth-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+  padding: 24px 16px;
+}
+
+.unauth-card { 
+  width: 100%;
+  max-width: 480px;
+  background-color: #ffffff;
+  padding: 40px 32px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #dc2626;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  text-align: center;
+}
+
+.status-code {
+  display: inline-block;
+  font-size: 3rem;
+  font-weight: 800;
+  color: #dc2626;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.unauth-card h2 {
+  color: #0f172a;
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+}
+
+.unauth-card p {
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 26px;
+}
+

@@ -1,0 +1,67 @@
+<h1 class="text-center fw-bold fst-italic my-4">Courses List</h1>
+
+<div class="container p-5">
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th class="bg-primary text-light border-danger text-center">S.No</th>
+                    <th class="bg-primary text-light border-danger text-center">Course</th>
+                    <th class="bg-primary text-light border-danger text-center text-nowrap" style="min-width: 140px;">Start Date</th>
+                    <th class="bg-primary text-light border-danger text-center text-nowrap" style="min-width: 140px;">End Date</th>
+                    <th class="bg-primary text-light border-danger text-center">Fees</th>
+                    <th class="bg-primary text-light border-danger text-center">Batches</th>
+                    <th class="bg-primary text-light border-danger text-center">Eligible Streams</th>
+                    <th class="bg-primary text-light border-danger text-center">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (course of allCourses; track course.id) {
+                    @if (course.fees >= 5000) {
+                        <tr>
+                            <td class="bg-danger-subtle text-dark border-black text-center">{{ course.id }}</td>
+                            <td class="bg-danger-subtle text-dark border-black text-center">{{ course.title }}</td>
+                            <td class="bg-danger-subtle text-dark border-black text-center text-nowrap">{{ course.start_date }}</td>
+                            <td class="bg-danger-subtle text-dark border-black text-center text-nowrap">{{ course.end_date }}</td>
+                            <td class="bg-danger-subtle text-dark border-black text-center">₹{{ course.fees }}</td>
+                            <td class="bg-danger-subtle text-dark border-black text-center">{{ course.batch_count }}</td>
+                            <td class="bg-danger-subtle text-dark border-black text-center">{{ course.eligible_streams.join(', ') }}</td>
+                            <td class="bg-danger-subtle text-dark border-black text-center text-nowrap">
+                                <button class="btn btn-warning btn-sm">Edit</button>
+                                <button class="btn btn-danger btn-sm mx-2">Delete</button>
+                            </td>
+                        </tr>
+                    } @else if (course.fees >= 3000) {
+                        <tr>
+                            <td class="bg-warning-subtle border-black text-center">{{ course.id }}</td>
+                            <td class="bg-warning-subtle border-black text-center">{{ course.title }}</td>
+                            <td class="bg-warning-subtle border-black text-center text-nowrap">{{ course.start_date }}</td>
+                            <td class="bg-warning-subtle border-black text-center text-nowrap">{{ course.end_date }}</td>
+                            <td class="bg-warning-subtle border-black text-center">₹{{ course.fees }}</td>
+                            <td class="bg-warning-subtle border-black text-center">{{ course.batch_count }}</td>
+                            <td class="bg-warning-subtle border-black text-center">{{ course.eligible_streams.join(', ') }}</td>
+                            <td class="bg-warning-subtle border-black text-center text-nowrap">
+                                <button class="btn btn-warning btn-sm">Edit</button>
+                                <button class="btn btn-danger btn-sm mx-2">Delete</button>
+                            </td>
+                        </tr>
+                    } @else {
+                        <tr>
+                            <td class="bg-success-subtle  text-dark border-black text-center">{{ course.id }}</td>
+                            <td class="bg-success-subtle  text-dark border-black text-center">{{ course.title }}</td>
+                            <td class="bg-success-subtle  text-dark border-black text-center text-nowrap">{{ course.start_date }}</td>
+                            <td class="bg-success-subtle  text-dark border-black text-center text-nowrap">{{ course.end_date }}</td>
+                            <td class="bg-success-subtle  text-dark border-black text-center">₹{{ course.fees }}</td>
+                            <td class="bg-success-subtle  text-dark border-black text-center">{{ course.batch_count }}</td>
+                            <td class="bg-success-subtle  text-dark border-black text-center">{{ course.eligible_streams.join(', ') }}</td>
+                            <td class="bg-success-subtle  border-black text-center text-nowrap">
+                                <button class="btn btn-warning btn-sm">Edit</button>
+                                <button class="btn btn-danger btn-sm mx-2">Delete</button>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

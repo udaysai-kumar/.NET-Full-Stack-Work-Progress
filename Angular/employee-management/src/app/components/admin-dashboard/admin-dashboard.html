@@ -1,0 +1,17 @@
+<div class="mb-4">
+  <h2>Welcome, {{ user?.name }}!</h2>
+  <p class="text-muted">Admin Dashboard Overview</p>
+</div>
+
+<div class="row mb-4">
+  <div class="col-md-4">
+    <div class="card text-white bg-primary shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title text-uppercase">Total Employees</h6>
+        <h2 class="display-6 fw-bold mb-0">{{ totalEmployees }}</h2>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-employee-list></app-employee-list>

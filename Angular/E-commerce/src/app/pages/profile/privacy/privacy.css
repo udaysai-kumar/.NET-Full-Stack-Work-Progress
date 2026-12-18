@@ -1,0 +1,32 @@
+:host {
+  display: block;
+  padding: 20px;
+  border-top: 4px solid #dc2626;
+  border-radius: 8px;
+  background-color: #fef2f2;
+}
+
+h1, h2, h3 {
+  color: #b91c1c;
+  margin-bottom: 12px;
+}
+
+p {
+  color: #450a0a;
+  margin-bottom: 14px;
+  line-height: 1.6;
+}
+
+button {
+  padding: 9px 18px;
+  background-color: #dc2626;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #b91c1c;
+}

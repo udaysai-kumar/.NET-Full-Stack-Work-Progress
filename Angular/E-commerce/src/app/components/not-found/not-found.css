@@ -1,0 +1,37 @@
+.not-found-box {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 36px 24px;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+.code {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #2563eb;
+  background: #eff6ff;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.not-found-box h1 {
+  margin: 12px 0 8px;
+  font-size: 1.6rem;
+}
+
+.not-found-box p {
+  margin: 0 0 20px;
+  color: #475569;
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  background: #2563eb;
+  color: #ffffff;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-weight: 500;
+}

@@ -1,9 +1,27 @@
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-login',
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
-export class Login {}
+export class Login {
+  userDetails={
+    username:"",
+    password:"",
+    role:""
+  }
+
+  handleSubmit(){
+    alert("login successful");
+    console.log(this.userDetails);
+    localStorage.setItem("token","token@123");
+    localStorage.setItem("role",this.userDetails.role)
+    
+    if(this.userDetails.role="admin"){
+      
+    }
+  }
+}
