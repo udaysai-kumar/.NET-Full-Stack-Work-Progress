@@ -1,0 +1,88 @@
+<h1 class="text-center bg-success text-white fw-bold fst-italic">Profile register</h1>
+
+<div class="container">
+  <form [formGroup]="profileForm" (ngSubmit)="handleProfileSubmit()" action="">
+
+    <div class="row">
+      <label for="">Name :</label>
+      <input class="form-control" type="text" formControlName="name" placeholder="Enter Name">
+    </div>
+    <div class="row">
+      <label for="">Email :</label>
+      <input class="form-control" type="email" formControlName="email" placeholder="Enter Email">
+    </div>
+    <div class="row">
+      <label for="">Age :</label>
+      <input class="form-control" type="number" formControlName="age" placeholder="18+">
+    </div>
+
+    <div formArrayName="skills" class="row">
+      @for (skill of profileForm.controls.skills.controls; track skill ;let i=$index) {
+      <div class="row">
+        <label for="">Skill {{i+1}}</label>
+        <div class="col">
+          <input class="form-control" type="text" [formControlName]="i" />
+        </div>
+        <div class="col">
+          <button class="btn btn-warning" type="button" (click)="removeskill(i)">remove</button>
+        </div>
+      </div>
+      }
+    </div>
+
+    <button type="button" class="btn btn-primary" (click)="addSkills()">Add Skill</button>
+
+  </form>
+</div>
+<h1 class="text-center fw-bold fst-italic">Login Form</h1>
+
+<div class="container p-5 bg-warning-subtle">
+  <form [formGroup]="loginForm" (ngSubmit)="handleLogin()">
+    <div class="row my-3">
+      <label for="username" class="form-label">UserName:</label>
+      <input
+        id="username"
+        formControlName="username"
+        type="text"
+        class="form-control"
+        placeholder="Enter username"
+      />
+       @if(loginForm.controls.username.hasError('email')){
+        <p class="text-danger fw-bold fst-italic fs-6"> Invalid Username..!</p>
+      }
+    </div>
+
+<div class="row my-3">
+  <label for="password" class="form-label">Password:</label>
+  <input
+    id="password"
+    formControlName="password"
+    type="password"
+    class="form-control"
+    placeholder="Enter password"
+  />
+
+  @let pwd = loginForm.controls.password;
+
+  @if (pwd.touched || pwd.dirty) {
+    @if (pwd.hasError('required')) {
+      <p class="text-danger fw-bold fst-italic">Password is required</p>
+    } @else if (pwd.hasError('maxlength') || pwd.hasError('invalidPasswordLength')) {
+      <p class="text-danger fw-bold fst-italic">Password must be between 6 and 8 characters</p>
+    } @else if (pwd.hasError('missingUppercase')) {
+      <p class="text-danger fw-bold fst-italic">Password must include at least one uppercase letter</p>
+    } @else if (pwd.hasError('missingLowercase')) {
+      <p class="text-danger fw-bold fst-italic">Password must include at least one lowercase letter</p>
+    } @else if (pwd.hasError('missingNumber')) {
+      <p class="text-danger fw-bold fst-italic">Password must include at least one number</p>
+    } @else if (pwd.hasError('invalidPasswordSpecialChar')) {
+      <p class="text-danger fw-bold fst-italic">Password must include at least one special character</p>
+    }
+  }
+</div>
+
+    <div class="row my-3">
+      <button type="submit" class="btn btn-success">Sign In</button>
+    </div>
+  </form>
+</div>

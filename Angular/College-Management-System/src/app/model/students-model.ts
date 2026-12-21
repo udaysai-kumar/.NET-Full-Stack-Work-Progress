@@ -12,7 +12,7 @@ export const students:StudentType[]=[
     "college": "ABC Engineering College",
     "profilePic": "https://randomuser.me/api/portraits/men/1.jpg",
     "skills": ["HTML", "CSS", "JavaScript"],
-    "result": ""
+    "result": "Pass"
   },
   {
     "id": 2,
@@ -25,7 +25,7 @@ export const students:StudentType[]=[
     "college": "XYZ Engineering College",
     "profilePic": "https://randomuser.me/api/portraits/women/2.jpg",
     "skills": ["Python", "Java", "SQL"],
-    "result": "Pass"
+    "result": ""
   },
   {
     "id": 3,
@@ -51,7 +51,7 @@ export const students:StudentType[]=[
     "college": "National Engineering College",
     "profilePic": "https://randomuser.me/api/portraits/women/4.jpg",
     "skills": ["HTML", "CSS"],
-    "result": "Fail"
+    "result": ""
   },
   {
     "id": 5,
@@ -64,7 +64,7 @@ export const students:StudentType[]=[
     "college": "ABC Engineering College",
     "profilePic": "https://randomuser.me/api/portraits/men/5.jpg",
     "skills": ["React", "JavaScript", "Node.js"],
-    "result": "Pass"
+    "result": "Fail"
   },
   {
     "id": 6,
@@ -77,7 +77,7 @@ export const students:StudentType[]=[
     "college": "Delhi Institute of Technology",
     "profilePic": "https://randomuser.me/api/portraits/women/6.jpg",
     "skills": ["Python", "Django", "MySQL"],
-    "result": "Pass"
+    "result": ""
   },
   {
     "id": 7,
@@ -168,7 +168,7 @@ export const students:StudentType[]=[
     "college": "ABC Engineering College",
     "profilePic": "https://randomuser.me/api/portraits/men/13.jpg",
     "skills": ["C", "HTML"],
-    "result": "Fail"
+    "result": ""
   },
   {
     "id": 14,
@@ -181,7 +181,7 @@ export const students:StudentType[]=[
     "college": "XYZ Engineering College",
     "profilePic": "https://randomuser.me/api/portraits/women/14.jpg",
     "skills": ["Angular", "TypeScript", "Node.js"],
-    "result": "Pass"
+    "result": "Fail"
   },
   {
     "id": 15,

@@ -1,0 +1,49 @@
+<div class="container py-4">
+  <a routerLink="/shows" class="btn btn-outline-secondary btn-sm mb-3">&larr; Back to Shows</a>
+
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status"></div>
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <div class="card glass-panel rounded-4 overflow-hidden shadow-lg fade-up" *ngIf="!loading && show">
+    <div class="row g-0">
+      <div class="col-md-4">
+        <img
+          [src]="show.image?.original || show.image?.medium || 'https://via.placeholder.com/300x420?text=No+Image'"
+          [alt]="show.name"
+          class="img-fluid rounded-start w-100 h-100"
+          style="object-fit: cover;"
+        />
+      </div>
+      <div class="col-md-8">
+        <div class="card-body p-4">
+          <h2 class="card-title fw-bold">{{ show.name }}</h2>
+          <p class="mb-3">
+            <span class="badge bg-warning text-dark me-2">
+              {{ show.rating.average ?? '-' }} - {{ show.rating.average | ratingStatus }}
+            </span>
+            <span class="badge bg-secondary">{{ show.status | showStatus }}</span>
+          </p>
+
+          <p class="card-text">{{ show.summary | shortDescription:500 }}</p>
+
+          <ul class="list-group list-group-flush mb-4">
+            <li class="list-group-item px-0"><strong>Language:</strong> {{ show.language || 'N/A' }}</li>
+            <li class="list-group-item px-0"><strong>Genres:</strong> {{ show.genres | genreFormat }}</li>
+            <li class="list-group-item px-0"><strong>Runtime:</strong> {{ show.runtime | runtimeFormat }}</li>
+            <li class="list-group-item px-0"><strong>Premiered:</strong> {{ show.premiered ? (show.premiered | date:'mediumDate') : 'N/A' }}</li>
+            <li class="list-group-item px-0">
+              <strong>Official Website:</strong>
+              <a *ngIf="show.officialSite" [href]="show.officialSite" target="_blank" rel="noopener" class="ms-1">Visit Site</a>
+              <span *ngIf="!show.officialSite" class="ms-1 text-muted">N/A</span>
+            </li>
+          </ul>
+
+          <a [routerLink]="['/shows', show.id, 'episodes']" class="btn btn-primary">View Episodes</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,6 @@
+<h1 class="text-center fw-bold fst-italic bg-danger-subtle p-2">Parent Component</h1>
+<h2>Child component message: {{ message }}</h2>
+<app-child-component
+  (booking)="receiveData($event)"
+  [allSkills]="skills"
+></app-child-component>

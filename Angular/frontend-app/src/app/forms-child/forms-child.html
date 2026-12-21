@@ -1,0 +1,15 @@
+<h1>Child component form</h1>
+<div class="container">
+    <div class="row">
+        <label for="">First name </label>
+        <input type="text" placeholder="enter first name" [(ngModel)]="firstName">
+        
+        <br><br>
+        <label for="">Last name </label>
+        <input type="text" placeholder="enter last name" [(ngModel)]="lastName">
+        <br><br>
+        <button type ="button" (click)="handleSubmit()">submit</button>
+        <br><br>
+        <button type="reset" (click)="handleCancel()">Cancel</button>
+    </div>
+</div>

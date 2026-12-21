@@ -1,0 +1,29 @@
+<section class="hero-section">
+  <video
+  class="hero-video"
+  autoplay
+  [muted]="true"
+  muted
+  loop
+  playsinline
+  preload="metadata"
+  src="/videos/hero-bg.mp4"
+></video>
+x
+  <div class="hero-overlay"></div>
+
+  <div class="container">
+    <div class="hero-content py-5">
+      <p class="text-uppercase small fw-bold mb-2" style="color: var(--accent); letter-spacing: 0.12em;">
+        TV Series Explorer
+      </p>
+      <h1 class="display-3 fw-bold mb-3" style="line-height: 1.08;">
+        Every series, episode, and rating in one place.
+      </h1>
+      <p class="fs-5 mb-4" style="color: var(--muted);">
+        Search by title, filter by language, genre, or status, and browse full episode guides via TVmaze.
+      </p>
+      <a routerLink="/shows" class="btn btn-accent">Explore TV Shows</a>
+    </div>
+  </div>
+</section>

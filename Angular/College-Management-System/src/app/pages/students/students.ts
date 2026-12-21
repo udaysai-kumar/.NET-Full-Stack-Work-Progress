@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 import { StudentType } from './../../types/student-types';
 import { students } from '../../model/students-model';
 import { CommonModule } from '@angular/common';
-import { HighLights } from '../../directives/high-lights/high-lights';
 @Component({
   imports: [CommonModule],
   selector: 'app-students',

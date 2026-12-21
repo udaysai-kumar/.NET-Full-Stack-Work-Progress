@@ -1,0 +1,9 @@
+<h1 class="text-center fw-bold fst-italic bg-info-subtle p-2">Child Component</h1>
+
+<div class="d-flex gap-2 flex-wrap">
+  @for (skill of allSkills; track skill) {
+    <button type="button" class="btn btn-primary" (click)="sendBooking(skill)">
+      Book {{ skill }}
+    </button>
+  }
+</div>

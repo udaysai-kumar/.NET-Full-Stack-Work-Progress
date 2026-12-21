@@ -1,20 +1,20 @@
-// highlights.directive.ts
 import { Directive, ElementRef, HostListener, Renderer2 } from '@angular/core';
 
 @Directive({
-  selector: '[appHighLights]',
-  standalone: true,
+  selector: '[appHighLight]',
 })
-export class HighLights {
-  constructor(private el: ElementRef, private renderer: Renderer2) {}
+export class HighLight {
+  constructor(private el: ElementRef,private render: Renderer2) {}
 
   @HostListener('mouseenter')
-  onMouseEnter() {
-    this.renderer.setStyle(this.el.nativeElement, 'background-color', 'yellow');
+  onMouseEnter(){
+    this.render.setStyle(this.el.nativeElement ,"background-color","yellow")
+    this.render.setStyle(this.el.nativeElement ,"color","red")
   }
 
-  @HostListener('mouseleave')
-  onMouseLeave() {
-    this.renderer.removeStyle(this.el.nativeElement, 'background-color');
+
+  @HostListener("mouseleave")
+  onMouseLeave(){
+    this.render.setStyle(this.el.nativeElement ,"backgroundColor","blue")
   }
 }

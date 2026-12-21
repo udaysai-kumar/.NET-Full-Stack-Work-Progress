@@ -1,0 +1,44 @@
+<div class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <h2 class="fw-bold mb-0">Episodes</h2>
+    <div class="d-flex align-items-center gap-2">
+      <select class="form-select form-select-sm" style="width: auto;" [(ngModel)]="selectedSeason" (change)="applySeasonFilter()">
+        <option value="">All Seasons</option>
+        <option *ngFor="let s of seasons" [value]="s">Season {{ s }}</option>
+      </select>
+      <a [routerLink]="['/shows', showId]" class="btn btn-outline-secondary btn-sm">Back to Show Details</a>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status"></div>
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <div *ngIf="!loading && !error && filteredEpisodes.length === 0" class="alert alert-info text-center">
+    No Episodes Found
+  </div>
+
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" *ngIf="!loading && !error && filteredEpisodes.length > 0">
+    <div class="col" *ngFor="let ep of filteredEpisodes">
+      <div class="card h-100 show-card-modern fade-up">
+        <img
+          [src]="ep.image?.medium || 'https://via.placeholder.com/250x140?text=No+Image'"
+          [alt]="ep.name"
+          class="card-img-top"
+          style="height: 160px; object-fit: cover;"
+        />
+        <div class="card-body">
+          <span class="badge bg-primary mb-2">S{{ ep.season }} E{{ ep.number }}</span>
+          <h6 class="card-title fw-bold">{{ ep.name }}</h6>
+          <p class="small text-muted mb-2">
+            <strong>Air Date:</strong> {{ ep.airdate ? (ep.airdate | date:'mediumDate') : 'TBA' }} |
+            <strong>Runtime:</strong> {{ ep.runtime | runtimeFormat }}
+          </p>
+          <p class="card-text small">{{ ep.summary | shortDescription:120 }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
