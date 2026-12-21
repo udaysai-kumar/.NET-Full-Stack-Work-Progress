@@ -1,0 +1,1 @@
+<h3>Appointments</h3><input class="form-control mb-3" placeholder="Search patient" [(ngModel)]="search"><div class="row g-3"><div class="col-md-6 col-xl-4" *ngFor="let item of filtered"><app-appointment-card [appointment]="item" (cancel)="cancel.emit($event)"></app-appointment-card></div></div><div *ngIf="!filtered.length" class="alert alert-info">No Appointments Found</div>

@@ -1,0 +1,2 @@
+import { Component, Input } from '@angular/core'; import { Appointment } from '../../models/appointment.model';
+@Component({selector:'app-appointment-summary',standalone:true,templateUrl:'./appointment-summary.component.html',styleUrl:'./appointment-summary.component.css'}) export class AppointmentSummaryComponent { @Input() appointments: Appointment[]=[]; get confirmed(){return this.appointments.filter(a=>a.status==='Confirmed').length} get cancelled(){return this.appointments.filter(a=>a.status==='Cancelled').length} }
