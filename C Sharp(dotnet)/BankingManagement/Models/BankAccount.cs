@@ -1,0 +1,19 @@
+using BankingManagement.Utilities;
+namespace BankingManagement.Models;
+public class BankAccount
+{
+ private long accountNumber; private string accountHolderName=""; private decimal balance; private string accountType="Savings Account"; private bool isActive=true;
+ private static string bankName="ABC Bank"; private static int totalAccounts,totalTransactions,nextId; public const decimal MINIMUM_BALANCE=500m,MAXIMUM_WITHDRAWAL=25000m; private readonly DateTime accountCreatedDate=DateTime.Now; private readonly List<TransactionRecord> transactions=new();
+ public decimal Balance=>balance; public static int TotalAccounts=>totalAccounts; public static int TotalTransactions=>totalTransactions;
+ public static BankAccount CreateSample(long n,string name,decimal amount,string type){var a=new BankAccount{accountNumber=n,accountHolderName=name,balance=amount,accountType=type};totalAccounts++;return a;}
+ public void CreateAccount(){Console.Write("Account holder name: ");accountHolderName=Console.ReadLine()??"Unknown";Console.Write("Account type: ");accountType=Console.ReadLine()??"Savings Account";balance=ConsoleHelper.ReadDecimal("Opening deposit: ");accountNumber=1000000000+totalAccounts++;isActive=balance>=MINIMUM_BALANCE;}
+ public bool Deposit(decimal amount){if(amount<=0){ConsoleHelper.Status("Deposit must be greater than zero.",ConsoleColor.Red);return false;}balance+=amount;AddTransaction("Deposit",amount);ConsoleHelper.Status("Deposit completed successfully.",ConsoleColor.Green);return true;}
+ public bool Withdraw(decimal amount){if(!isActive||amount<=0||amount>MAXIMUM_WITHDRAWAL||balance-amount<MINIMUM_BALANCE){ConsoleHelper.Status("Withdrawal failed: check amount and minimum balance.",ConsoleColor.Red);return false;}balance-=amount;AddTransaction("Withdrawal",amount);ConsoleHelper.Status("Withdrawal completed successfully.",ConsoleColor.Green);return true;}
+ public decimal CheckBalance()=>balance; public string GetCustomerCategory()=>balance>=100000?"Platinum":balance>=50000?"Gold":balance>=10000?"Silver":"Regular";
+ public decimal CalculateInterest()=>CalculateAnnualInterest(balance,accountType.Contains("Salary")?3.5m:accountType.Contains("Savings")?4m:0m); public static decimal CalculateAnnualInterest(decimal b,decimal r)=>b*r/100;
+ public static void UpdateBalance(ref decimal b,decimal amount)=>b+=amount; public static void CalculateLoanDetails(decimal p,decimal r,int y,out decimal i,out decimal t,out decimal m){i=p*r*y/100;t=p+i;m=t/(y*12);}
+ public void AddTransaction(string type,decimal amount){transactions.Add(new TransactionRecord{TransactionId=++nextId,TransactionType=type,TransactionAmount=amount,TransactionDate=DateTime.Now,RemainingBalance=balance});totalTransactions++;}
+ public void DisplayAccountDetails(){ConsoleHelper.Header("Bank Account Details");ConsoleHelper.Label("Bank Name",bankName);ConsoleHelper.Label("Account Number",accountNumber);ConsoleHelper.Label("Account Holder",accountHolderName);ConsoleHelper.Label("Account Type",accountType);ConsoleHelper.Label("Balance",$"Rs. {balance:N2}");ConsoleHelper.Label("Customer Category",GetCustomerCategory());ConsoleHelper.Label("Status",isActive?"Active":"Inactive");}
+ public void DisplayTransactions(){ConsoleHelper.Header("Transaction History");if(transactions.Count==0){Console.WriteLine("No transactions found.");return;}Console.WriteLine("ID    Type             Amount          Date/Time              Balance");foreach(var t in transactions)Console.WriteLine($"{t.TransactionId,-6}{t.TransactionType,-15}{t.TransactionAmount,14:N2}{t.TransactionDate,22:dd-MM-yyyy HH:mm}{t.RemainingBalance,14:N2}");}
+ public static void DisplayBankName()=>ConsoleHelper.Header(bankName); public static void DisplayBankStatistics(){ConsoleHelper.Header("Bank Statistics");ConsoleHelper.Label("Total Accounts",totalAccounts);ConsoleHelper.Label("Total Transactions",totalTransactions);} public static bool ValidateAccountNumber(long n)=>n>0;
+}

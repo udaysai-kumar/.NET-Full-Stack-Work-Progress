@@ -1,0 +1,11 @@
+using BankingManagement.Models;
+using BankingManagement.Services;
+using BankingManagement.Utilities;
+Console.Clear();
+BankAccount.DisplayBankName();
+ConsoleHelper.Label("Account created", DateTime.Now.ToString("dd-MM-yyyy"));
+ConsoleHelper.Label("Demo account", "Rahul Kumar");
+ConsoleHelper.Pause();
+var primary=BankAccount.CreateSample(1234567890,"Rahul Kumar",25000m,"Savings Account");
+primary.AddTransaction("Opening Balance",primary.Balance);
+new BankingMenuService(primary).Run();
