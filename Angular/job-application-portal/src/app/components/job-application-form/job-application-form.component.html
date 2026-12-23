@@ -1,0 +1,448 @@
+<main class="container py-4 py-lg-5 application-page">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+    <div>
+      <p class="eyebrow mb-2">YOUR NEXT CHAPTER STARTS HERE</p>
+      <h1 class="display-6 fw-bold mb-2">Job application</h1>
+      <p class="text-secondary mb-0">Share your experience and tell us what you can bring to the team.</p>
+    </div>
+  </div>
+
+  @if (submitted()) {
+    <div class="alert alert-success" role="status">
+      Your application has been submitted successfully. Your password is not stored.
+    </div>
+  }
+
+  <div class="application-layout">
+  <form class="application-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <section class="card application-section mb-4" formGroupName="personalInformation">
+      <div class="card-body p-4">
+        <h2 class="h4 section-title">A. Personal information</h2>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="fullName">Full name</label>
+            <input id="fullName" class="form-control" formControlName="fullName"
+              [class.is-invalid]="showError('personalInformation.fullName')"
+              [class.is-valid]="showValid('personalInformation.fullName')" autocomplete="name">
+            @if (showError('personalInformation.fullName')) {
+              <div class="invalid-feedback">
+                @if (control('personalInformation.fullName')?.hasError('required')) { Full name is required. }
+                @else if (control('personalInformation.fullName')?.hasError('minlength')) { Enter at least 3 characters. }
+                @else { Name must contain only alphabetic characters and spaces. }
+              </div>
+            }
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="email">Email address</label>
+            <input id="email" type="email" class="form-control" formControlName="email"
+              [class.is-invalid]="showError('personalInformation.email')"
+              [class.is-valid]="showValid('personalInformation.email')" autocomplete="email">
+            @if (showError('personalInformation.email')) {
+              <div class="invalid-feedback">
+                @if (control('personalInformation.email')?.hasError('required')) { Email is required. }
+                @else if (control('personalInformation.email')?.hasError('email')) { Enter a valid email address. }
+                @else { Please enter an email with an allowed domain. }
+              </div>
+            }
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="phone">Phone number</label>
+            <input id="phone" type="tel" inputmode="numeric" class="form-control" formControlName="phone"
+              [class.is-invalid]="showError('personalInformation.phone')"
+              [class.is-valid]="showValid('personalInformation.phone')" autocomplete="tel" maxlength="10">
+            @if (showError('personalInformation.phone')) {
+              <div class="invalid-feedback">Enter exactly 10 digits.</div>
+            }
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="dob">Date of birth</label>
+            <input id="dob" type="date" class="form-control" formControlName="dob"
+              [class.is-invalid]="showError('personalInformation.dob')"
+              [class.is-valid]="showValid('personalInformation.dob')" [max]="currentYear + '-12-31'">
+            @if (showError('personalInformation.dob')) {
+              <div class="invalid-feedback">Applicant must be at least 18 years old.</div>
+            }
+          </div>
+          <fieldset class="col-md-6">
+            <legend class="form-label fs-6 mb-2">Gender</legend>
+            <div class="d-flex flex-wrap gap-3">
+              @for (gender of ['Female', 'Male', 'Non-binary', 'Prefer not to say']; track gender) {
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" formControlName="gender"
+                    [id]="'gender-' + $index" [value]="gender">
+                  <label class="form-check-label" [for]="'gender-' + $index">{{ gender }}</label>
+                </div>
+              }
+            </div>
+            @if (showError('personalInformation.gender')) {
+              <div class="text-danger small mt-1">Select a gender option.</div>
+            }
+          </fieldset>
+          <div class="col-md-6">
+            <label class="form-label" for="city">City</label>
+            <input id="city" class="form-control" formControlName="city"
+              [class.is-invalid]="showError('personalInformation.city')"
+              [class.is-valid]="showValid('personalInformation.city')" autocomplete="address-level2">
+            @if (showError('personalInformation.city')) {
+              <div class="invalid-feedback">City is required.</div>
+            }
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="address">Address</label>
+            <textarea id="address" class="form-control" rows="2" formControlName="address"
+              [class.is-invalid]="showError('personalInformation.address')"
+              [class.is-valid]="showValid('personalInformation.address')" autocomplete="street-address"></textarea>
+            @if (showError('personalInformation.address')) {
+              <div class="invalid-feedback">Enter an address with at least 10 characters.</div>
+            }
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="pin">PIN code</label>
+            <input id="pin" inputmode="numeric" class="form-control" formControlName="pin"
+              [class.is-invalid]="showError('personalInformation.pin')"
+              [class.is-valid]="showValid('personalInformation.pin')" maxlength="6" autocomplete="postal-code">
+            @if (showError('personalInformation.pin')) {
+              <div class="invalid-feedback">Enter exactly 6 digits.</div>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card application-section mb-4" formGroupName="educationalInformation">
+      <div class="card-body p-4">
+        <h2 class="h4 section-title">B. Educational information</h2>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="qualification">Qualification</label>
+            <select id="qualification" class="form-select" formControlName="qualification"
+              [class.is-invalid]="showError('educationalInformation.qualification')"
+              [class.is-valid]="showValid('educationalInformation.qualification')">
+              <option value="">Select qualification</option>
+              @for (qualification of qualifications; track qualification) {
+                <option [value]="qualification">{{ qualification }}</option>
+              }
+            </select>
+            @if (showError('educationalInformation.qualification')) {
+              <div class="invalid-feedback">Select a qualification.</div>
+            }
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="specialization">Specialization</label>
+            <input id="specialization" class="form-control" formControlName="specialization"
+              [class.is-invalid]="showError('educationalInformation.specialization')"
+              [class.is-valid]="showValid('educationalInformation.specialization')">
+            @if (showError('educationalInformation.specialization')) {
+              <div class="invalid-feedback">Specialization is required.</div>
+            }
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="college">College name</label>
+            <input id="college" class="form-control" formControlName="college"
+              [class.is-invalid]="showError('educationalInformation.college')"
+              [class.is-valid]="showValid('educationalInformation.college')">
+            @if (showError('educationalInformation.college')) {
+              <div class="invalid-feedback">College name is required.</div>
+            }
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="graduationYear">Graduation year</label>
+            <input id="graduationYear" type="number" class="form-control" formControlName="graduationYear"
+              [class.is-invalid]="showError('educationalInformation.graduationYear')"
+              [class.is-valid]="showValid('educationalInformation.graduationYear')" min="1900" [max]="currentYear">
+            @if (showError('educationalInformation.graduationYear')) {
+              <div class="invalid-feedback">Enter a valid graduation year no later than {{ currentYear }}.</div>
+            }
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="percentage">Percentage</label>
+            <div class="input-group">
+              <input id="percentage" type="number" class="form-control" formControlName="percentage"
+                [class.is-invalid]="showError('educationalInformation.percentage')"
+                [class.is-valid]="showValid('educationalInformation.percentage')" min="0" max="100">
+              <span class="input-group-text">%</span>
+            </div>
+            @if (showError('educationalInformation.percentage')) {
+              <div class="text-danger small mt-1">Percentage must be between 0 and 100.</div>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card application-section mb-4" formGroupName="professionalInformation">
+      <div class="card-body p-4">
+        <h2 class="h4 section-title">C. Professional information</h2>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="jobRole">Job role</label>
+            <select id="jobRole" class="form-select" formControlName="jobRole"
+              [class.is-invalid]="showError('professionalInformation.jobRole')"
+              [class.is-valid]="showValid('professionalInformation.jobRole')">
+              <option value="">Select a job role</option>
+              @for (role of roles; track role) {
+                <option [value]="role">{{ role }}</option>
+              }
+            </select>
+            @if (showError('professionalInformation.jobRole')) {
+              <div class="invalid-feedback">Select a job role.</div>
+            }
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="experienceType">Experience type</label>
+            <select id="experienceType" class="form-select" formControlName="experienceType">
+              <option value="Fresher">Fresher</option>
+              <option value="Experienced">Experienced</option>
+            </select>
+          </div>
+          @if (experienceType.value === 'Experienced') {
+            <div class="col-md-4">
+              <label class="form-label" for="yearsExperience">Years of experience</label>
+              <input id="yearsExperience" type="number" min="1" class="form-control" formControlName="yearsExperience"
+                [class.is-invalid]="showError('professionalInformation.yearsExperience')"
+                [class.is-valid]="showValid('professionalInformation.yearsExperience')">
+              @if (showError('professionalInformation.yearsExperience')) {
+                <div class="invalid-feedback">Enter more than 0 years of experience.</div>
+              }
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="previousCompany">Previous company</label>
+              <input id="previousCompany" class="form-control" formControlName="previousCompany"
+                [class.is-invalid]="showError('professionalInformation.previousCompany')"
+                [class.is-valid]="showValid('professionalInformation.previousCompany')">
+              @if (showError('professionalInformation.previousCompany')) {
+                <div class="invalid-feedback">Previous company is required for experienced applicants.</div>
+              }
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="noticePeriod">Notice period</label>
+              <input id="noticePeriod" class="form-control" formControlName="noticePeriod"
+                [class.is-invalid]="showError('professionalInformation.noticePeriod')"
+                [class.is-valid]="showValid('professionalInformation.noticePeriod')">
+              @if (showError('professionalInformation.noticePeriod')) {
+                <div class="invalid-feedback">Notice period is required for experienced applicants.</div>
+              }
+            </div>
+          }
+          <div class="col-md-4">
+            <label class="form-label" for="expectedSalary">Expected salary (Rs.)</label>
+            <input id="expectedSalary" type="number" min="15000" class="form-control" formControlName="expectedSalary"
+              [class.is-invalid]="showError('professionalInformation.expectedSalary')"
+              [class.is-valid]="showValid('professionalInformation.expectedSalary')">
+            @if (showError('professionalInformation.expectedSalary')) {
+              <div class="invalid-feedback">Expected salary must be at least Rs. 15,000.</div>
+            }
+          </div>
+          <div class="col-md-8">
+            <label class="form-label" for="preferredLocation">Preferred location</label>
+            <input id="preferredLocation" class="form-control" formControlName="preferredLocation"
+              [class.is-invalid]="showError('professionalInformation.preferredLocation')"
+              [class.is-valid]="showValid('professionalInformation.preferredLocation')">
+            @if (showError('professionalInformation.preferredLocation')) {
+              <div class="invalid-feedback">Preferred location is required.</div>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card application-section mb-4">
+      <div class="card-body p-4">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+          <div>
+            <h2 class="h4 section-title mb-1">Technical skills</h2>
+            <p class="text-secondary small mb-0">Add up to 10 skills relevant to this role.</p>
+          </div>
+          <button class="btn btn-sm btn-outline-primary" type="button" (click)="addSkill()" [disabled]="skills.length >= 10">
+            Add skill <span aria-hidden="true">+</span>
+          </button>
+        </div>
+        <div formArrayName="skills">
+          @for (skill of skills.controls; track skill; let i = $index) {
+            <div class="row g-2 align-items-start mb-3" [formGroupName]="i">
+              <div class="col-md-6">
+                <label class="form-label" [for]="'skill-name-' + i">Skill name</label>
+                <input [id]="'skill-name-' + i" class="form-control" formControlName="name"
+                  [class.is-invalid]="skill.controls.name.invalid && (skill.controls.name.touched || skill.controls.name.dirty)"
+                  [class.is-valid]="skill.controls.name.valid && (skill.controls.name.touched || skill.controls.name.dirty)">
+                @if (skill.controls.name.invalid && (skill.controls.name.touched || skill.controls.name.dirty)) {
+                  <div class="invalid-feedback">Skill name is required.</div>
+                }
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" [for]="'skill-level-' + i">Proficiency level</label>
+                <select [id]="'skill-level-' + i" class="form-select" formControlName="level">
+                  @for (level of skillLevels; track level) {
+                    <option [value]="level">{{ level }}</option>
+                  }
+                </select>
+              </div>
+              <div class="col-md-2 d-flex align-items-end">
+                <button class="btn btn-outline-danger w-100" type="button" (click)="removeSkill(i)"
+                  [disabled]="skills.length === 1" [attr.aria-label]="'Remove skill ' + (i + 1)">Remove</button>
+              </div>
+            </div>
+          }
+        </div>
+        @if (skills.hasError('duplicateSkillNames') && (skills.touched || skills.dirty)) {
+          <div class="text-danger small" role="alert">Skill names must be unique.</div>
+        }
+        @if (skills.length >= 10) {
+          <div class="form-text">The maximum of 10 skills has been reached.</div>
+        }
+      </div>
+    </section>
+
+    <section class="card application-section mb-4">
+      <div class="card-body p-4">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+          <div>
+            <h2 class="h4 section-title mb-1">Project details</h2>
+            <p class="text-secondary small mb-0">Showcase work that demonstrates your experience.</p>
+          </div>
+          <button class="btn btn-sm btn-outline-primary" type="button" (click)="addProject()">
+            Add project <span aria-hidden="true">+</span>
+          </button>
+        </div>
+        <div formArrayName="projects">
+          @for (project of projects.controls; track project; let i = $index) {
+            <div class="row g-3 border rounded-3 p-3 mb-3" [formGroupName]="i">
+              <div class="col-md-6">
+                <label class="form-label" [for]="'project-title-' + i">Project title</label>
+                <input [id]="'project-title-' + i" class="form-control" formControlName="title"
+                  [class.is-invalid]="project.controls.title.invalid && (project.controls.title.touched || project.controls.title.dirty)"
+                  [class.is-valid]="project.controls.title.valid && (project.controls.title.touched || project.controls.title.dirty)">
+                @if (project.controls.title.invalid && (project.controls.title.touched || project.controls.title.dirty)) {
+                  <div class="invalid-feedback">Project title is required.</div>
+                }
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" [for]="'project-technologies-' + i">Technologies used</label>
+                <input [id]="'project-technologies-' + i" class="form-control" formControlName="technologies"
+                  [class.is-invalid]="project.controls.technologies.invalid && (project.controls.technologies.touched || project.controls.technologies.dirty)"
+                  [class.is-valid]="project.controls.technologies.valid && (project.controls.technologies.touched || project.controls.technologies.dirty)">
+                @if (project.controls.technologies.invalid && (project.controls.technologies.touched || project.controls.technologies.dirty)) {
+                  <div class="invalid-feedback">Technologies used are required.</div>
+                }
+              </div>
+              <div class="col-12">
+                <label class="form-label" [for]="'project-description-' + i">Project description</label>
+                <textarea [id]="'project-description-' + i" class="form-control" rows="3" formControlName="description"
+                  [class.is-invalid]="project.controls.description.invalid && (project.controls.description.touched || project.controls.description.dirty)"
+                  [class.is-valid]="project.controls.description.valid && (project.controls.description.touched || project.controls.description.dirty)"></textarea>
+                @if (project.controls.description.invalid && (project.controls.description.touched || project.controls.description.dirty)) {
+                  <div class="invalid-feedback">Project description must contain at least 20 characters.</div>
+                }
+              </div>
+              <div class="col-md-9">
+                <label class="form-label" [for]="'project-github-' + i">GitHub repository URL <span class="text-secondary">(optional)</span></label>
+                <input [id]="'project-github-' + i" type="url" class="form-control" formControlName="githubUrl"
+                  [class.is-invalid]="project.controls.githubUrl.invalid && (project.controls.githubUrl.touched || project.controls.githubUrl.dirty)"
+                  [class.is-valid]="project.controls.githubUrl.valid && (project.controls.githubUrl.touched || project.controls.githubUrl.dirty)"
+                  placeholder="https://github.com/username/repository">
+                @if (project.controls.githubUrl.invalid && (project.controls.githubUrl.touched || project.controls.githubUrl.dirty)) {
+                  <div class="invalid-feedback">Enter a valid GitHub repository URL.</div>
+                }
+              </div>
+              <div class="col-md-3 d-flex align-items-end">
+                <button class="btn btn-outline-danger w-100" type="button" (click)="removeProject(i)"
+                  [attr.aria-label]="'Remove project ' + (i + 1)">Remove project</button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="card application-section mb-4" formGroupName="accountInformation">
+      <div class="card-body p-4">
+        <h2 class="h4 section-title">D. Account information</h2>
+        <p class="text-secondary small">This practice form does not create an account or store your password.</p>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="username">Username</label>
+            <input id="username" class="form-control" formControlName="username" autocomplete="username"
+              [class.is-invalid]="showError('accountInformation.username')"
+              [class.is-valid]="showValid('accountInformation.username')">
+            @if (showError('accountInformation.username')) {
+              <div class="invalid-feedback">
+                @if (control('accountInformation.username')?.hasError('required')) { Username is required. }
+                @else if (control('accountInformation.username')?.hasError('minlength')) { Username must contain at least 5 characters. }
+                @else { Use letters, numbers, and underscores; the first character must be a letter. }
+              </div>
+            }
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="password">Password</label>
+            <input id="password" type="password" class="form-control" formControlName="password" autocomplete="new-password"
+              [class.is-invalid]="showError('accountInformation.password')"
+              [class.is-valid]="showValid('accountInformation.password')">
+            @if (showError('accountInformation.password')) {
+              <div class="invalid-feedback d-block">
+                @if (control('accountInformation.password')?.hasError('required')) {
+                  Password is required.
+                } @else {
+                  @if (control('accountInformation.password')?.hasError('minLength')) { <span class="d-block">Use at least 6 characters.</span> }
+                  @if (control('accountInformation.password')?.hasError('uppercase')) { <span class="d-block">Include an uppercase letter.</span> }
+                  @if (control('accountInformation.password')?.hasError('lowercase')) { <span class="d-block">Include a lowercase letter.</span> }
+                  @if (control('accountInformation.password')?.hasError('number')) { <span class="d-block">Include a number.</span> }
+                  @if (control('accountInformation.password')?.hasError('special')) { <span class="d-block">Include a special character.</span> }
+                  @if (control('accountInformation.password')?.hasError('whitespace')) { <span class="d-block">Do not include whitespace.</span> }
+                }
+              </div>
+            }
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="confirmPassword">Confirm password</label>
+            <input id="confirmPassword" type="password" class="form-control" formControlName="confirmPassword" autocomplete="new-password"
+              [class.is-invalid]="showError('accountInformation.confirmPassword') || (accountInformation.hasError('passwordMismatch') && accountInformation.controls.confirmPassword.dirty)"
+              [class.is-valid]="showValid('accountInformation.confirmPassword') && !accountInformation.hasError('passwordMismatch')">
+            @if (showError('accountInformation.confirmPassword')) {
+              <div class="invalid-feedback">
+                @if (control('accountInformation.confirmPassword')?.hasError('required')) { Confirm password is required. }
+                @else if (accountInformation.hasError('passwordMismatch')) { Password and Confirm Password do not match. }
+              </div>
+            } @else if (accountInformation.hasError('passwordMismatch') && accountInformation.controls.confirmPassword.dirty) {
+              <div class="text-danger small mt-1">Password and Confirm Password do not match.</div>
+            }
+          </div>
+          <div class="col-12">
+            <div class="form-check">
+              <input id="terms" type="checkbox" class="form-check-input" formControlName="terms"
+                [class.is-invalid]="showError('accountInformation.terms')">
+              <label class="form-check-label" for="terms">I agree to the terms and conditions.</label>
+              @if (showError('accountInformation.terms')) {
+                <div class="text-danger small">You must accept the terms before submitting.</div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 pb-4">
+      <p class="small text-secondary mb-0">All required fields must be valid before you can submit.</p>
+      <button class="btn btn-primary btn-lg px-4" type="submit" [disabled]="form.invalid">
+        Submit application
+      </button>
+    </div>
+  </form>
+  <aside class="application-sidebar">
+    <section class="glass-card sidebar-card sticky-lg-top">
+      <p class="eyebrow">LIVE FORM STATE</p>
+      <h2 class="h5 mb-3">Application progress</h2>
+      <div class="state-list">
+        <div><span>Validity</span><span class="state-badge" [class.state-good]="form.valid" [class.state-bad]="form.invalid">{{ form.valid ? 'Valid' : 'Needs attention' }}</span></div>
+        <div><span>Changes</span><span class="state-badge" [class.state-good]="form.dirty">{{ form.dirty ? 'Dirty' : 'Pristine' }}</span></div>
+        <div><span>Interaction</span><span class="state-badge" [class.state-good]="form.touched">{{ form.touched ? 'Touched' : 'Untouched' }}</span></div>
+      </div>
+      <hr>
+      <p class="small text-muted">Demo controls</p>
+      <button class="btn btn-outline-primary btn-sm w-100 mb-2" type="button" (click)="loadSampleApplication()">Set sample values</button>
+      <button class="btn btn-outline-primary btn-sm w-100 mb-2" type="button" (click)="patchSampleContact()">Patch contact details</button>
+      <button class="btn btn-outline-danger btn-sm w-100" type="button" (click)="resetForm()">Reset application</button>
+      <div class="sidebar-note mt-4"><strong>Tip</strong><br>Use the sample data to explore the form, then replace it with your own details.</div>
+    </section>
+  </aside>
+  </div>
+</main>
